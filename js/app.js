@@ -46,17 +46,15 @@
     );
   }
 
-  const footer = () => el("footer", { class: "footer" }, el("p", { text: "made with love ♡" }));
+  const footer = () => el("footer", { class: "footer" }, el("p", { text: "lovesabelle <3" }));
 
   /* ---------- home ---------- */
 
   function tile(a) {
     return el("a", { class: "tile", href: "adventures/" + a.slug + "/", "aria-label": a.name },
+      el("span", { class: "tile-num", text: a.id }),
       photo(a, ""),
-      el("span", { class: "tile-text" },
-        el("span", { class: "tile-num", text: a.id }),
-        el("span", { class: "tile-name", text: a.short || a.name })
-      )
+      el("span", { class: "tile-name", text: a.short || a.name })
     );
   }
 
@@ -81,7 +79,7 @@
         )
       );
     } else {
-      nextBox.appendChild(el("div", { class: "panel" }, el("p", { class: "quiet", text: "Nothing booked yet. Pick one and tell me when you are free ♡" })));
+      nextBox.appendChild(el("div", { class: "panel" }, el("p", { class: "quiet", text: "lmk which you like and john will be with you soon :>" })));
     }
 
     const fill = (id, group) => {
