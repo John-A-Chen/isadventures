@@ -1,0 +1,140 @@
+{
+  "site": {
+    "formEndpoint": ""
+  },
+  "adventures": [
+    {
+      "id": "01",
+      "slug": "pilates",
+      "name": "Pilates",
+      "short": "Pilates",
+      "tagline": "Stretching, wobbling and laughing through it together.",
+      "intro": [
+        "I want to try a proper class with you. I will not be graceful, and that is half the fun."
+      ],
+      "next": null,
+      "ideas": [
+        "A beginner mat class",
+        "A reformer trial class",
+        "Breakfast after, obviously"
+      ],
+      "past": []
+    },
+    {
+      "id": "02",
+      "slug": "muay-thai",
+      "name": "Muay Thai",
+      "short": "Muay Thai",
+      "tagline": "Learning to kick things, together.",
+      "intro": [
+        "Neither of us has done this before, which makes it the perfect thing to be beginners at together."
+      ],
+      "next": null,
+      "ideas": [
+        "A beginner intro class",
+        "Holding pads for each other"
+      ],
+      "past": []
+    },
+    {
+      "id": "03",
+      "slug": "boxing",
+      "name": "Boxing",
+      "short": "Boxing",
+      "tagline": "Gloves on, a few rounds, then food.",
+      "intro": [
+        "A class where we both get to hit something and then go and eat. That sounds like a good date to me."
+      ],
+      "next": null,
+      "ideas": [
+        "A casual fitness boxing class",
+        "An intro technique class"
+      ],
+      "past": []
+    },
+    {
+      "id": "04",
+      "slug": "fun-runs",
+      "name": "Fun Runs",
+      "short": "Fun Runs",
+      "tagline": "Starting with the Hello Kitty 5K.",
+      "intro": [
+        "The plan is to run the Hello Kitty 5K with you as soon as there is an official date for it. Until then, we can find other silly ones to do."
+      ],
+      "next": null,
+      "ideas": [
+        "The Hello Kitty 5K, once it is officially announced",
+        "A Saturday morning parkrun and breakfast"
+      ],
+      "past": []
+    },
+    {
+      "id": "05",
+      "slug": "dancing",
+      "name": "Dancing",
+      "short": "Dancing",
+      "tagline": "Real classes first, cute videos after.",
+      "intro": [
+        "I want us to learn properly, in an actual class, so that one day we can film a dance together and it looks like we meant it."
+      ],
+      "next": null,
+      "ideas": [
+        "A K-pop choreography class",
+        "Beginner hip-hop",
+        "A couples dance lesson"
+      ],
+      "past": []
+    },
+    {
+      "id": "06",
+      "slug": "coastal",
+      "name": "Coastal Adventures",
+      "short": "Coastal",
+      "tagline": "A drive, the ocean and wherever we end up.",
+      "intro": [
+        "A full tank, no rush and a coastline to follow. We stop whenever something looks good."
+      ],
+      "next": null,
+      "ideas": [
+        "Grand Pacific Drive and the Sea Cliff Bridge",
+        "Kiama for the day",
+        "Gerringong and Berry"
+      ],
+      "past": []
+    },
+    {
+      "id": "07",
+      "slug": "mountains",
+      "name": "Mountain Adventures",
+      "short": "Mountains",
+      "tagline": "More little escapes into the mountains together.",
+      "intro": [
+        "Back to the Blue Mountains, as many times as we like. There is always another walk we have not done."
+      ],
+      "next": null,
+      "ideas": [
+        "A waterfall walk",
+        "A sunrise hike",
+        "Autumn photography"
+      ],
+      "past": []
+    },
+    {
+      "id": "08",
+      "slug": "film",
+      "name": "Film Photography",
+      "short": "Film",
+      "tagline": "A whole day, a roll of film and us.",
+      "intro": [
+        "We pick a place, take our time and shoot a roll together. The good ones go in your scrapbook."
+      ],
+      "next": null,
+      "ideas": [
+        "A full day with a roll each",
+        "Dropping the film off and guessing what turned out",
+        "New pages for your scrapbook"
+      ],
+      "past": []
+    }
+  ]
+}

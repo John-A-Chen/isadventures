@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>How to update isadventures</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    code, pre { font: 0.875rem/1.55 ui-monospace, Consolas, monospace; }
+    pre { background: #fff; border: 1.5px solid #C99B9F; border-radius: 12px; padding: 14px; overflow-x: auto; }
+    h2 { margin-top: 36px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <p class="eyebrow">isadventures · for John</p>
+    <h1>How to update</h1>
+    <p class="lede">Everything that changes lives in one file: <code>data/adventures.json</code>.</p>
+
+    <h2>Add a planned date</h2>
+    <p>Find the adventure and replace <code>"next": null</code> with a plan. Leave <code>date</code> out if it is not decided yet. Save, commit and push; the page updates within a few minutes.</p>
+<pre>"next": {
+  "title": "Blue Mountains hiking day",
+  "date": "2027-01-16",
+  "schedule": [
+    { "time": "7:30 am", "what": "Pick you up" },
+    { "time": "9:00 am", "what": "Breakfast" }
+  ],
+  "bring": ["Comfortable shoes", "Water", "Camera"],
+  "notes": "Optional sentence under the plan."
+}</pre>
+    <p>When the date has happened, set <code>"next": null</code> again and add a line to <code>"past"</code>, for example <code>"past": ["Blue Mountains, January 2027"]</code>.</p>
+
+    <h2>Change the words</h2>
+    <p><code>tagline</code>, <code>intro</code> and <code>ideas</code> are the text on each adventure page. <code>short</code> is the name on the home page tile.</p>
+
+    <h2>Add a new card</h2>
+    <p>Add a block to <code>adventures.json</code>, copy one folder in <code>adventures/</code> and change its <code>data-adventure</code> and title, and add an illustration at <code>assets/illustrations/your-slug.svg</code>.</p>
+
+    <h2>Connect the form to email</h2>
+    <p>Create a form at Formspree, copy its endpoint (it looks like <code>https://formspree.io/f/abcdwxyz</code>) and paste it into <code>"formEndpoint"</code> at the top of <code>adventures.json</code>. Until then the form shows a preview of the email instead of sending it.</p>
+
+    <h2>Card addresses</h2>
+    <p>These are what the NFC tags and QR codes point to. Do not rename the folders after printing.</p>
+<pre>01  /isadventures/adventures/pilates/
+02  /isadventures/adventures/muay-thai/
+03  /isadventures/adventures/boxing/
+04  /isadventures/adventures/fun-runs/
+05  /isadventures/adventures/dancing/
+06  /isadventures/adventures/coastal/
+07  /isadventures/adventures/mountains/
+08  /isadventures/adventures/film/
+00  /isadventures/secret/valentines/</pre>
+  </main>
+</body>
+</html>
