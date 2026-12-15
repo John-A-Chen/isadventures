@@ -18,7 +18,27 @@
         "A reformer trial class",
         "Breakfast after, obviously"
       ],
-      "past": []
+      "past": [],
+      "group": "adventure",
+      "image": "",
+      "details": [
+        [
+          "Good for",
+          "One beginner class for the two of us"
+        ],
+        [
+          "How long",
+          "A couple of hours"
+        ],
+        [
+          "Where",
+          "To be decided"
+        ],
+        [
+          "Bring",
+          "Grip socks and water"
+        ]
+      ]
     },
     {
       "id": "02",
@@ -34,7 +54,27 @@
         "A beginner intro class",
         "Holding pads for each other"
       ],
-      "past": []
+      "past": [],
+      "group": "adventure",
+      "image": "",
+      "details": [
+        [
+          "Good for",
+          "One beginner Muay Thai class together"
+        ],
+        [
+          "How long",
+          "A couple of hours"
+        ],
+        [
+          "Where",
+          "To be decided"
+        ],
+        [
+          "Bring",
+          "Gym clothes and water"
+        ]
+      ]
     },
     {
       "id": "03",
@@ -50,7 +90,27 @@
         "A casual fitness boxing class",
         "An intro technique class"
       ],
-      "past": []
+      "past": [],
+      "group": "adventure",
+      "image": "",
+      "details": [
+        [
+          "Good for",
+          "One beginner boxing class together"
+        ],
+        [
+          "How long",
+          "A couple of hours"
+        ],
+        [
+          "Where",
+          "To be decided"
+        ],
+        [
+          "Bring",
+          "Gym clothes and water"
+        ]
+      ]
     },
     {
       "id": "04",
@@ -66,7 +126,27 @@
         "The Hello Kitty 5K, once it is officially announced",
         "A Saturday morning parkrun and breakfast"
       ],
-      "past": []
+      "past": [],
+      "group": "adventure",
+      "image": "",
+      "details": [
+        [
+          "Good for",
+          "One fun run, side by side"
+        ],
+        [
+          "How long",
+          "A morning"
+        ],
+        [
+          "Where",
+          "Wherever the run is"
+        ],
+        [
+          "Bring",
+          "Running shoes"
+        ]
+      ]
     },
     {
       "id": "05",
@@ -83,7 +163,27 @@
         "Beginner hip-hop",
         "A couples dance lesson"
       ],
-      "past": []
+      "past": [],
+      "group": "adventure",
+      "image": "",
+      "details": [
+        [
+          "Good for",
+          "One proper dance class together"
+        ],
+        [
+          "How long",
+          "A couple of hours"
+        ],
+        [
+          "Where",
+          "To be decided"
+        ],
+        [
+          "Bring",
+          "Comfy clothes"
+        ]
+      ]
     },
     {
       "id": "06",
@@ -100,7 +200,27 @@
         "Kiama for the day",
         "Gerringong and Berry"
       ],
-      "past": []
+      "past": [],
+      "group": "adventure",
+      "image": "",
+      "details": [
+        [
+          "Good for",
+          "A full-day drive down the coast"
+        ],
+        [
+          "How long",
+          "The whole day"
+        ],
+        [
+          "Where",
+          "South of Sydney"
+        ],
+        [
+          "Bring",
+          "Swimmers, a jumper and a camera"
+        ]
+      ]
     },
     {
       "id": "07",
@@ -117,7 +237,27 @@
         "A sunrise hike",
         "Autumn photography"
       ],
-      "past": []
+      "past": [],
+      "group": "adventure",
+      "image": "",
+      "details": [
+        [
+          "Good for",
+          "A full day in the Blue Mountains"
+        ],
+        [
+          "How long",
+          "The whole day"
+        ],
+        [
+          "Where",
+          "Blue Mountains"
+        ],
+        [
+          "Bring",
+          "Walking shoes, water and a camera"
+        ]
+      ]
     },
     {
       "id": "08",
@@ -134,6 +274,254 @@
         "Dropping the film off and guessing what turned out",
         "New pages for your scrapbook"
       ],
+      "past": [],
+      "group": "adventure",
+      "image": "",
+      "details": [
+        [
+          "Good for",
+          "A full day of film photography"
+        ],
+        [
+          "How long",
+          "The whole day"
+        ],
+        [
+          "Where",
+          "To be decided"
+        ],
+        [
+          "Bring",
+          "Your camera"
+        ]
+      ]
+    },
+    {
+      "id": "09",
+      "slug": "aquarium",
+      "name": "Aquarium Date",
+      "short": "Aquarium",
+      "group": "classic",
+      "image": "",
+      "tagline": "Slow laps past the fish.",
+      "intro": [],
+      "details": [
+        [
+          "Good for",
+          "An afternoon at the aquarium"
+        ],
+        [
+          "How long",
+          "Half a day"
+        ],
+        [
+          "Where",
+          "To be decided"
+        ]
+      ],
+      "next": null,
+      "ideas": [],
+      "past": []
+    },
+    {
+      "id": "10",
+      "slug": "bike",
+      "name": "Bike Date",
+      "short": "Bike ride",
+      "group": "classic",
+      "image": "",
+      "tagline": "A ride somewhere flat, with snacks.",
+      "intro": [],
+      "details": [
+        [
+          "Good for",
+          "A bike ride together"
+        ],
+        [
+          "How long",
+          "Half a day"
+        ],
+        [
+          "Where",
+          "To be decided"
+        ],
+        [
+          "Bring",
+          "Helmet and water"
+        ]
+      ],
+      "next": null,
+      "ideas": [],
+      "past": []
+    },
+    {
+      "id": "11",
+      "slug": "picnic",
+      "name": "Picnic Date",
+      "short": "Picnic",
+      "group": "classic",
+      "image": "",
+      "tagline": "A rug, good food and nowhere to be.",
+      "intro": [],
+      "details": [
+        [
+          "Good for",
+          "A picnic for two"
+        ],
+        [
+          "How long",
+          "An afternoon"
+        ],
+        [
+          "Where",
+          "To be decided"
+        ],
+        [
+          "Bring",
+          "Just yourself"
+        ]
+      ],
+      "next": null,
+      "ideas": [],
+      "past": []
+    },
+    {
+      "id": "12",
+      "slug": "car-wash",
+      "name": "Car Wash Date",
+      "short": "Car wash",
+      "group": "classic",
+      "image": "",
+      "tagline": "Buckets, music and a clean car at the end.",
+      "intro": [],
+      "details": [
+        [
+          "Good for",
+          "Washing the car together"
+        ],
+        [
+          "How long",
+          "A couple of hours"
+        ],
+        [
+          "Where",
+          "At home"
+        ],
+        [
+          "Bring",
+          "Clothes that can get wet"
+        ]
+      ],
+      "next": null,
+      "ideas": [],
+      "past": []
+    },
+    {
+      "id": "13",
+      "slug": "shopping",
+      "name": "Shopping Date",
+      "short": "Shopping",
+      "group": "classic",
+      "image": "",
+      "tagline": "A slow wander through the shops.",
+      "intro": [],
+      "details": [
+        [
+          "Good for",
+          "A shopping trip together"
+        ],
+        [
+          "How long",
+          "Half a day"
+        ],
+        [
+          "Where",
+          "To be decided"
+        ]
+      ],
+      "next": null,
+      "ideas": [],
+      "past": []
+    },
+    {
+      "id": "14",
+      "slug": "dinner",
+      "name": "Dinner Date",
+      "short": "Dinner",
+      "group": "classic",
+      "image": "",
+      "tagline": "Dress up a little and eat well.",
+      "intro": [],
+      "details": [
+        [
+          "Good for",
+          "Dinner for two"
+        ],
+        [
+          "How long",
+          "An evening"
+        ],
+        [
+          "Where",
+          "To be decided"
+        ]
+      ],
+      "next": null,
+      "ideas": [],
+      "past": []
+    },
+    {
+      "id": "15",
+      "slug": "room-cleaning",
+      "name": "Room Cleaning Date",
+      "short": "Room cleaning",
+      "group": "classic",
+      "image": "",
+      "tagline": "Tidying together, with a treat after.",
+      "intro": [],
+      "details": [
+        [
+          "Good for",
+          "One room, cleaned together"
+        ],
+        [
+          "How long",
+          "A couple of hours"
+        ],
+        [
+          "Where",
+          "Yours or mine"
+        ]
+      ],
+      "next": null,
+      "ideas": [],
+      "past": []
+    },
+    {
+      "id": "16",
+      "slug": "cooking",
+      "name": "Cooking Date",
+      "short": "Cooking",
+      "group": "classic",
+      "image": "",
+      "tagline": "One recipe, two cooks.",
+      "intro": [],
+      "details": [
+        [
+          "Good for",
+          "Cooking a meal together"
+        ],
+        [
+          "How long",
+          "An evening"
+        ],
+        [
+          "Where",
+          "At home"
+        ]
+      ],
+      "next": null,
+      "ideas": [],
       "past": []
     }
   ]

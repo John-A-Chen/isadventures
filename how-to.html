@@ -14,7 +14,6 @@
 </head>
 <body>
   <main class="wrap">
-    <p class="eyebrow">isadventures · for John</p>
     <h1>How to update</h1>
     <p class="lede">Everything that changes lives in one file: <code>data/adventures.json</code>.</p>
 
@@ -33,10 +32,13 @@
     <p>When the date has happened, set <code>"next": null</code> again and add a line to <code>"past"</code>, for example <code>"past": ["Blue Mountains, January 2027"]</code>.</p>
 
     <h2>Change the words</h2>
-    <p><code>tagline</code>, <code>intro</code> and <code>ideas</code> are the text on each adventure page. <code>short</code> is the name on the home page tile.</p>
+    <p><code>tagline</code>, <code>intro</code> and <code>ideas</code> are the text on each date page. <code>short</code> is the name on the home page tile. <code>details</code> are the rows on the voucher, each one a label and a value; add or remove rows freely.</p>
+
+    <h2>Add a photo</h2>
+    <p>Save a square image (about 1000 by 1000 pixels, JPG or WebP) into <code>assets/photos/</code> and set that date's <code>"image"</code>, for example <code>"image": "assets/photos/pilates.jpg"</code>. Until then a dashed placeholder shows.</p>
 
     <h2>Add a new card</h2>
-    <p>Add a block to <code>adventures.json</code>, copy one folder in <code>adventures/</code> and change its <code>data-adventure</code> and title, and add an illustration at <code>assets/illustrations/your-slug.svg</code>.</p>
+    <p>Add a block to <code>adventures.json</code>, copy one folder in <code>adventures/</code> and change its <code>data-adventure</code> and title. Use <code>"group": "adventure"</code> or <code>"group": "classic"</code> to choose which list it sits in.</p>
 
     <h2>Connect the form to email</h2>
     <p>Create a form at Formspree, copy its endpoint (it looks like <code>https://formspree.io/f/abcdwxyz</code>) and paste it into <code>"formEndpoint"</code> at the top of <code>adventures.json</code>. Until then the form shows a preview of the email instead of sending it.</p>
@@ -51,6 +53,14 @@
 06  /isadventures/adventures/coastal/
 07  /isadventures/adventures/mountains/
 08  /isadventures/adventures/film/
+09  /isadventures/adventures/aquarium/
+10  /isadventures/adventures/bike/
+11  /isadventures/adventures/picnic/
+12  /isadventures/adventures/car-wash/
+13  /isadventures/adventures/shopping/
+14  /isadventures/adventures/dinner/
+15  /isadventures/adventures/room-cleaning/
+16  /isadventures/adventures/cooking/
 00  /isadventures/secret/valentines/</pre>
   </main>
 </body>

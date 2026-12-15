@@ -70,6 +70,13 @@
     const summary = el("p", { class: "cal-summary" });
     const node = el("div", { class: "cal" }, el("div", { class: "cal-head" }, prev, month, next), grid, summary);
 
+    function drawSummary() {
+      const list = [...picked].sort();
+      summary.textContent = list.length
+        ? list.map((iso) => shortDate(iso)).join(", ")
+        : "Tap the days that work, or leave it empty if any day is fine.";
+    }
+
     function draw() {
       month.textContent = view.toLocaleDateString("en-AU", { month: "long", year: "numeric" });
       prev.disabled = view <= first;
@@ -99,13 +106,6 @@
       }
     }
 
-    function drawSummary() {
-      const list = [...picked].sort();
-      summary.textContent = list.length
-        ? "Free on: " + list.map((iso) => shortDate(iso)).join(", ")
-        : "No days picked yet. Leave it empty if any day works.";
-    }
-
     prev.addEventListener("click", () => { view = new Date(view.getFullYear(), view.getMonth() - 1, 1); draw(); });
     next.addEventListener("click", () => { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); draw(); });
     draw();
@@ -113,30 +113,22 @@
     return { node, values: () => [...picked].sort() };
   }
 
-  function field(label, hint, ...content) {
-    return el("div", { class: "field" },
-      el("span", { class: "field-label", text: label }),
-      hint ? el("span", { class: "field-hint", text: hint }) : null,
-      ...content
-    );
-  }
+  const field = (label, ...content) =>
+    el("div", { class: "field" }, el("span", { class: "field-label", text: label }), ...content);
 
   window.DateApplication = function (mount, opts) {
     const endpoint = (opts.endpoint || "").trim();
     mount.textContent = "";
 
-    let adventureOf;
-    let adventureNode;
-    if (opts.fixed) {
-      adventureNode = el("div", { class: "applying-for", text: opts.fixed });
-      adventureOf = () => opts.fixed;
-    } else {
-      const select = el("select", { "aria-label": "Which adventure" },
+    let adventureOf = () => opts.fixed;
+    let adventureField = null;
+    if (!opts.fixed) {
+      const select = el("select", { "aria-label": "Which date" },
         opts.adventures.map((a) => el("option", { value: a.name, text: a.name, selected: a.slug === opts.preselect ? "" : null })),
         el("option", { value: "Surprise me", text: "Surprise me" })
       );
-      adventureNode = select;
       adventureOf = () => select.value;
+      adventureField = field("Which date?", select);
     }
 
     const cal = calendar();
@@ -151,16 +143,12 @@
     const preview = el("pre", { class: "preview", hidden: "" });
 
     const form = el("form", { novalidate: "" },
-      el("p", { class: "eyebrow", text: "Date application form" }),
-      el("h2", { text: "Let's do this next" }),
-      el("p", { class: "hint", text: "Fill this in and it lands in my inbox. I will take it from there." }),
-      field("Applying for", null, adventureNode),
-      field("When are you free?", "Tap every day that works.", cal.node),
-      field("What time of day?", "Pick as many as you like.", times.node),
-      field("How big a day?", null, lengths.node),
-      field("Budget", null, budgets.node,
-        el("label", { class: "money" }, "or name a number: $", amount)),
-      field("Anything else?", null, note),
+      adventureField,
+      field("When are you free?", cal.node),
+      field("Time of day", times.node),
+      field("How long", lengths.node),
+      field("Budget", budgets.node, el("label", { class: "money" }, "or a number: $", amount)),
+      field("Anything else?", note),
       el("div", { class: "trap", "aria-hidden": "true" }, trap),
       submit, status, preview
     );
@@ -170,20 +158,19 @@
       const dates = cal.values();
       const budget = budgets.values()[0];
       const dollars = amount.value.trim();
-      const budgetText = [budget, dollars ? "$" + dollars : null].filter(Boolean).join(", ");
       return {
-        Adventure: adventureOf(),
-        Dates: dates.length ? dates.map((iso) => shortDate(iso, true)).join(", ") : "Any day works",
+        Date: adventureOf(),
+        "Days she is free": dates.length ? dates.map((iso) => shortDate(iso, true)).join(", ") : "Any day works",
         "Time of day": times.values().join(", ") || "No preference",
-        "How big a day": lengths.values()[0] || "No preference",
-        Budget: budgetText || "No preference",
+        "How long": lengths.values()[0] || "No preference",
+        Budget: [budget, dollars ? "$" + dollars : null].filter(Boolean).join(", ") || "No preference",
         Note: note.value.trim() || "(none)"
       };
     }
 
     function asEmail(fields) {
-      const width = Math.max(...Object.keys(fields).map((k) => k.length)) + 2;
-      const lines = Object.entries(fields).map(([k, v]) => (k + ":").padEnd(width + 1) + v);
+      const width = Math.max(...Object.keys(fields).map((k) => k.length)) + 3;
+      const lines = Object.entries(fields).map(([k, v]) => (k + ":").padEnd(width) + v);
       return ["New date application ♡", "", ...lines, "", "Status: waiting for John to organise"].join("\n");
     }
 
@@ -193,8 +180,8 @@
       again.addEventListener("click", () => window.DateApplication(mount, opts));
       mount.appendChild(
         el("div", { class: "thanks" },
-          el("img", { src: (opts.root || "") + "assets/icons/flower.svg", alt: "", width: 64, height: 64 }),
-          el("h2", { text: "Application received ♡" }),
+          el("img", { src: (opts.root || "") + "assets/icons/flower.svg", alt: "", width: 56, height: 56 }),
+          el("p", {}, el("strong", { text: "Application received ♡" })),
           el("p", { text: "I will organise something for us." }),
           again
         )
@@ -206,10 +193,11 @@
       if (submit.disabled) return;
       if (trap.value) return; // filled in by a bot, not a person
       const fields = collect();
+      const subject = "[isadventures] Date application: " + fields.Date;
 
       if (!endpoint) {
         status.textContent = "Not connected to email yet. This is what would be sent:";
-        preview.textContent = "Subject: [isadventures] Date application: " + fields.Adventure + "\n\n" + asEmail(fields);
+        preview.textContent = "Subject: " + subject + "\n\n" + asEmail(fields);
         preview.hidden = false;
         return;
       }
@@ -221,7 +209,7 @@
         const response = await fetch(endpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify(Object.assign({ _subject: "[isadventures] Date application: " + fields.Adventure }, fields))
+          body: JSON.stringify(Object.assign({ _subject: subject }, fields))
         });
         if (!response.ok) throw new Error("HTTP " + response.status);
         thanks();
