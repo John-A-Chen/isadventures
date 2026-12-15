@@ -52,9 +52,8 @@
 
   function tile(a) {
     return el("a", { class: "tile", href: "adventures/" + a.slug + "/", "aria-label": a.name },
-      el("span", { class: "tile-num", text: a.id }),
       photo(a, ""),
-      el("span", { class: "tile-name", text: a.short || a.name })
+      el("span", { class: "tile-name" }, el("span", { class: "tile-num", text: a.id }), a.short || a.name)
     );
   }
 
@@ -95,7 +94,7 @@
 
   function voucher(a) {
     return el("div", { class: "voucher" },
-      el("div", { class: "voucher-head" }, el("span", { text: "Date voucher" }), el("span", { text: "No. " + a.id })),
+      el("div", { class: "voucher-head", text: "Date voucher · No. " + a.id }),
       el("dl", {}, (a.details || []).map(([label, value]) =>
         el("div", { class: "row" }, el("dt", { text: label }), el("dd", { text: value }))
       )),

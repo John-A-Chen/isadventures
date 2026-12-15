@@ -1,6 +1,11 @@
 /* isadventures — phone first.
    Colours and type follow Belle Belle Weekend (blush, burgundy, dusty rose).
-   The page background, grain, top bar and bottom bar follow John's portfolio. */
+   The page background, grain, top bar and bottom bar follow John's portfolio.
+
+   Layout rules:
+   - one left edge: everything starts at --pad, nothing is centred except button labels
+   - spacing comes from one scale (4, 8, 12, 16, 24, 32, 40, 48)
+   - things that belong together sit 4-8px apart; separate groups sit 24-48px apart */
 
 :root {
   --blush: #F5E7E2;
@@ -75,8 +80,8 @@ button, input, select, textarea { font: inherit; touch-action: manipulation; }
   display: flex;
   align-items: center;
   min-height: 56px;
-  padding: 6px var(--pad);
-  padding-top: max(6px, env(safe-area-inset-top));
+  padding: 4px var(--pad);
+  padding-top: max(4px, env(safe-area-inset-top));
   background: rgba(245, 231, 226, 0.82);
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
@@ -86,7 +91,7 @@ button, input, select, textarea { font: inherit; touch-action: manipulation; }
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   min-height: 44px;
   color: var(--burgundy);
   font-weight: 700;
@@ -100,14 +105,14 @@ button, input, select, textarea { font: inherit; touch-action: manipulation; }
   border: 1px solid var(--rose-soft);
   background: #fff;
 }
-.brand .chev { font-size: 1.375rem; line-height: 1; margin-right: -2px; }
+.brand .chev { font-size: 1.375rem; line-height: 1; }
 
 /* ---------- layout and type ---------- */
 
 .wrap {
   max-width: 30rem;
   margin: 0 auto;
-  padding: 22px var(--pad) 48px;
+  padding: 24px var(--pad) 48px;
 }
 .has-dock .wrap { padding-bottom: 128px; }
 
@@ -115,29 +120,30 @@ h1, h2 { color: var(--burgundy); margin: 0; line-height: 1.1; }
 h1 { font-size: clamp(2.2rem, 10.5vw, 3rem); font-weight: 700; letter-spacing: -0.02em; }
 h2 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; }
 
-p { margin: 14px 0 0; }
+p { margin: 16px 0 0; }
 
-.lede { margin: 10px 0 0; color: var(--burgundy); font-size: 1.125rem; line-height: 1.45; }
+/* the line under a title belongs to the title */
+.lede { margin: 8px 0 0; color: var(--burgundy); font-size: 1.125rem; line-height: 1.45; }
 
-/* small section label, used instead of big headings */
+/* a small label sits close to what it names and far from what came before */
 .label {
-  margin: 36px 0 0;
+  margin: 40px 0 8px;
   color: var(--burgundy);
   font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.07em;
   text-transform: uppercase;
 }
+.label + * { margin-top: 0; }
 
 .quiet { color: var(--brown); }
 .loading { color: var(--brown); }
 
-/* ---------- panels ---------- */
+/* ---------- panel ---------- */
 
 .panel {
   display: block;
-  margin-top: 12px;
-  padding: 16px 18px;
+  padding: 16px;
   background: var(--ivory);
   border: var(--line);
   border-radius: var(--radius);
@@ -147,7 +153,7 @@ p { margin: 14px 0 0; }
 .panel p:first-child { margin-top: 0; }
 .panel strong { color: var(--burgundy); font-size: 1.125rem; }
 
-/* ---------- photo placeholders ---------- */
+/* ---------- photos and their placeholders ---------- */
 
 .photo {
   position: relative;
@@ -161,7 +167,7 @@ p { margin: 14px 0 0; }
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 4px;
   border-style: dashed;
   background: rgba(255, 249, 244, 0.7);
   color: var(--rose);
@@ -170,71 +176,45 @@ p { margin: 14px 0 0; }
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
-.photo.is-empty img { width: 26px; height: 26px; object-fit: contain; }
+.photo.is-empty img { width: 24px; height: 24px; object-fit: contain; }
 
-.photo-hero { aspect-ratio: 4 / 3; border-radius: var(--radius); margin-bottom: 20px; }
+.photo-hero { aspect-ratio: 4 / 3; border-radius: var(--radius); margin-bottom: 24px; }
 
 /* ---------- home grid ---------- */
+/* a tile is a photo with its name directly underneath; rows sit further apart */
 
 .grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 12px;
+  gap: 24px 12px;
 }
 
-.tile {
-  position: relative;
-  display: block;
-  min-width: 0;
-  padding: 8px 8px 12px;
-  background: var(--ivory);
-  border: var(--line);
-  border-radius: 14px;
-  color: var(--burgundy);
-  text-decoration: none;
-}
-.tile:active { background: var(--blush-light); }
-.tile .photo { aspect-ratio: 1; border-radius: 8px; border-width: 1px; }
-.tile-num {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  z-index: 1;
-  padding: 2px 8px;
-  border: 1px solid var(--rose-soft);
-  border-radius: 999px;
-  background: var(--ivory);
-  color: var(--brown);
-  font-size: 0.75rem;
-  font-weight: 700;
-  line-height: 1.4;
-}
+.tile { display: block; min-width: 0; color: var(--burgundy); text-decoration: none; }
+.tile .photo { aspect-ratio: 1; border-radius: 12px; }
+.tile:active .photo { border-color: var(--burgundy); }
 .tile-name {
   display: block;
-  padding: 10px 2px 0;
+  margin-top: 8px;
   overflow: hidden;
   font-size: 0.9375rem;
   font-weight: 700;
   line-height: 1.3;
-  text-align: center;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.tile-num { margin-right: 8px; color: var(--brown); font-weight: 500; }
 
 /* ---------- voucher ---------- */
 
 .voucher {
-  margin-top: 22px;
+  margin-top: 24px;
   background: var(--ivory);
   border: var(--line);
   border-radius: var(--radius);
   overflow: hidden;
 }
 .voucher-head {
-  display: flex;
-  justify-content: space-between;
-  padding: 10px 16px;
+  padding: 8px 16px;
   background: var(--burgundy);
   color: var(--ivory);
   font-size: 0.8125rem;
@@ -242,23 +222,15 @@ p { margin: 14px 0 0; }
   letter-spacing: 0.07em;
   text-transform: uppercase;
 }
-.voucher dl { margin: 0; padding: 4px 16px; }
-.voucher .row {
-  display: grid;
-  grid-template-columns: 5.5rem 1fr;
-  gap: 12px;
-  padding: 11px 0;
-  border-bottom: 1px solid var(--rose-soft);
-}
-.voucher .row:last-child { border-bottom: 0; }
-.voucher dt { color: var(--brown); font-size: 0.875rem; padding-top: 2px; }
-.voucher dd { margin: 0; font-weight: 500; }
+.voucher dl { margin: 0; padding: 16px; }
+.voucher .row + .row { margin-top: 16px; }
+.voucher dt { color: var(--brown); font-size: 0.8125rem; }
+.voucher dd { margin: 4px 0 0; font-weight: 500; line-height: 1.35; }
 .voucher-foot {
-  padding: 10px 16px;
+  padding: 12px 16px;
   border-top: 1.5px dashed var(--rose);
   color: var(--brown);
   font-size: 0.875rem;
-  text-align: center;
 }
 
 /* ---------- next plan ---------- */
@@ -266,7 +238,7 @@ p { margin: 14px 0 0; }
 .pill {
   display: inline-block;
   margin-top: 8px;
-  padding: 5px 14px;
+  padding: 4px 12px;
   border-radius: 999px;
   background: var(--rose);
   color: var(--brown);
@@ -277,26 +249,23 @@ p { margin: 14px 0 0; }
 }
 
 /* the bordered schedule box from the Belle Belle Itinerary page */
-.itinerary { margin-top: 12px; border: var(--line); background: var(--ivory); color: var(--brown); }
-.itinerary ul { margin: 0; padding: 14px 16px 16px 34px; }
-.itinerary li + li { margin-top: 10px; }
+.itinerary { margin-top: 16px; border: var(--line); background: var(--ivory); color: var(--brown); }
+.itinerary ul { margin: 0; padding: 16px 16px 16px 32px; }
+.itinerary li + li { margin-top: 8px; }
 
-.list { margin: 6px 0 0; padding: 0; list-style: none; }
-.list li {
-  position: relative;
-  padding: 10px 0 10px 28px;
-  border-bottom: 1px solid var(--rose-soft);
-}
-.list li:last-child { border-bottom: 0; }
+.list { margin: 0; padding: 0; list-style: none; }
+.list li { position: relative; padding-left: 24px; }
+.list li + li { margin-top: 12px; }
 .list li::before {
   content: "";
   position: absolute;
   left: 0;
-  top: 15px;
+  top: 5px;
   width: 16px;
   height: 16px;
   background: url("../assets/icons/flower.svg") center / contain no-repeat;
 }
+.itinerary + .list, p + .list { margin-top: 16px; }
 
 /* ---------- buttons ---------- */
 
@@ -304,14 +273,14 @@ p { margin: 14px 0 0; }
   display: block;
   width: 100%;
   min-height: 52px;
-  padding: 15px 20px;
+  padding: 16px 20px;
   border: 0;
   border-radius: 999px;
   background: var(--burgundy);
   color: var(--ivory);
   font: inherit;
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 1.2;
   text-align: center;
   text-decoration: none;
   cursor: pointer;
@@ -328,7 +297,7 @@ p { margin: 14px 0 0; }
   bottom: 0;
   z-index: 40;
   padding: 12px var(--pad);
-  padding-bottom: max(14px, env(safe-area-inset-bottom));
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
   transition: transform 0.2s ease, opacity 0.2s ease;
 }
 .dock::before {
@@ -342,22 +311,24 @@ p { margin: 14px 0 0; }
 .dock .btn {
   max-width: calc(30rem - 2 * var(--pad));
   margin: 0 auto;
-  box-shadow: 0 10px 24px rgba(128, 30, 53, 0.24);
+  box-shadow: 0 8px 24px rgba(128, 30, 53, 0.24);
 }
 .dock-hidden .dock { transform: translateY(120%); opacity: 0; pointer-events: none; }
 
 /* ---------- date application ---------- */
+/* each question is a tight group (label 8px above its control); questions sit 32px apart */
 
-.application { margin-top: 44px; scroll-margin-top: 76px; }
+.application { margin-top: 48px; scroll-margin-top: 72px; }
 
-.field { margin-top: 24px; }
+.field { margin-top: 32px; }
+form > .field:first-child { margin-top: 24px; }
 .field-label { display: block; font-weight: 700; color: var(--burgundy); }
 
 select, textarea, input[type="number"] {
   width: 100%;
   min-height: 48px;
-  margin-top: 10px;
-  padding: 12px 14px;
+  margin-top: 8px;
+  padding: 12px 16px;
   border: var(--line);
   border-radius: 12px;
   background: var(--ivory);
@@ -369,26 +340,20 @@ select:focus, textarea:focus, input:focus, button:focus-visible, a:focus-visible
   outline-offset: 2px;
 }
 
-.cal {
-  margin-top: 10px;
-  padding: 10px;
-  background: var(--ivory);
-  border: var(--line);
-  border-radius: var(--radius);
-}
+.cal { margin-top: 8px; }
 .cal-head {
   display: grid;
-  grid-template-columns: 44px 1fr 44px;
+  grid-template-columns: 1fr 44px 44px;
+  gap: 8px;
   align-items: center;
-  text-align: center;
 }
-.cal-month { font-weight: 700; color: var(--brown); }
+.cal-month { order: -1; font-weight: 700; color: var(--brown); }
 .cal-nav {
   width: 44px;
   height: 44px;
   border: var(--line);
   border-radius: 50%;
-  background: transparent;
+  background: var(--ivory);
   color: var(--burgundy);
   font-weight: 700;
   font-size: 1.25rem;
@@ -396,8 +361,8 @@ select:focus, textarea:focus, input:focus, button:focus-visible, a:focus-visible
   cursor: pointer;
 }
 .cal-nav:disabled { opacity: 0.35; cursor: default; }
-.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; margin-top: 8px; }
-.cal-dow { padding: 4px 0; text-align: center; font-size: 0.75rem; font-weight: 700; color: var(--rose); }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 8px; }
+.cal-dow { padding: 4px 0; text-align: center; font-size: 0.75rem; font-weight: 700; color: var(--brown); }
 .cal-day {
   aspect-ratio: 1;
   min-height: 40px;
@@ -412,13 +377,13 @@ select:focus, textarea:focus, input:focus, button:focus-visible, a:focus-visible
 }
 .cal-day.is-today { border-color: var(--rose); }
 .cal-day[aria-pressed="true"] { background: var(--burgundy); border-color: var(--burgundy); color: var(--ivory); font-weight: 700; }
-.cal-day:disabled { color: var(--rose); opacity: 0.55; cursor: default; }
-.cal-summary { margin: 8px 4px 2px; font-size: 0.9375rem; color: var(--brown); min-height: 1.5em; }
+.cal-day:disabled { color: var(--rose); opacity: 0.6; cursor: default; }
+.cal-summary { margin: 8px 0 0; font-size: 0.9375rem; color: var(--brown); min-height: 1.5em; }
 
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .chip {
   min-height: 44px;
-  padding: 10px 16px;
+  padding: 8px 16px;
   border: var(--line);
   border-radius: 999px;
   background: var(--ivory);
@@ -430,16 +395,17 @@ select:focus, textarea:focus, input:focus, button:focus-visible, a:focus-visible
 }
 .chip[aria-pressed="true"] { background: var(--burgundy); border-color: var(--burgundy); color: var(--ivory); }
 
-.money { display: flex; align-items: center; gap: 8px; margin-top: 10px; color: var(--brown); font-size: 0.9375rem; }
+.money { display: flex; align-items: center; gap: 8px; margin-top: 12px; color: var(--brown); font-size: 0.9375rem; }
 .money input { width: 7.5rem; margin-top: 0; }
 
 .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
-.application .btn { margin-top: 26px; }
-.status { margin-top: 12px; text-align: center; color: var(--brown); min-height: 1.5em; }
+/* the send button is its own group, set apart from the questions */
+form > .btn { margin-top: 40px; }
+.status { margin-top: 12px; color: var(--brown); min-height: 1.5em; }
 .preview {
   margin-top: 12px;
-  padding: 14px;
+  padding: 16px;
   border: 1px dashed var(--rose);
   border-radius: 12px;
   background: var(--ivory);
@@ -447,19 +413,22 @@ select:focus, textarea:focus, input:focus, button:focus-visible, a:focus-visible
   white-space: pre-wrap;
 }
 
-.thanks { text-align: center; padding: 8px 0; }
-.thanks img { width: 56px; margin: 0 auto 12px; }
+.thanks { padding-top: 24px; }
+.thanks img { width: 48px; margin-bottom: 12px; }
+.thanks p + p { margin-top: 4px; }
+.thanks .btn { margin-top: 24px; }
 
-/* ---------- letter (secret page) ---------- */
+/* ---------- letter (secret page): short lines, the one centred page ---------- */
 
 .letter { text-align: center; padding-top: 14vh; }
-.letter img { width: 88px; margin: 0 auto 26px; }
+.letter img { width: 88px; margin: 0 auto 24px; }
 .letter p { font-size: 1.125rem; }
-.letter .sign { margin-top: 26px; color: var(--burgundy); font-weight: 700; }
+.letter .sign { margin-top: 24px; color: var(--burgundy); font-weight: 700; }
 
 /* ---------- footer ---------- */
 
-.footer { margin-top: 48px; text-align: center; color: var(--brown); font-size: 0.9375rem; }
+.footer { margin-top: 48px; color: var(--brown); font-size: 0.9375rem; }
+.footer p { margin: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
