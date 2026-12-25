@@ -8,6 +8,10 @@
   const main = document.querySelector("main");
   const encoder = new TextEncoder();
 
+  // These two printed cards have each other's back, so their codes swap.
+  // Only an address from a card (with a key) swaps; links inside the site do not.
+  const SWAPPED = { dancing: "coastal", coastal: "dancing" };
+
   const keyFromAddress = () => /^#k=([\w-]{22})$/.exec(location.hash)?.[1];
   const savedKey = () => { try { return localStorage.getItem(STORE); } catch { return null; } };
   const saveKey = (key) => { try { localStorage.setItem(STORE, key); } catch { /* this page still opens */ } };
@@ -49,6 +53,11 @@
   async function start() {
     const offered = keyFromAddress();
     if (location.hash.startsWith("#k=")) history.replaceState(null, "", location.pathname + location.search);
+    const swap = offered && SWAPPED[document.body.dataset.adventure];
+    if (swap) {
+      document.body.dataset.adventure = swap;
+      history.replaceState(null, "", root + "adventures/" + swap + "/");
+    }
     const candidates = [...new Set([offered, savedKey()])].filter(Boolean);
     if (!candidates.length) {
       message("This one’s just for us", "Tap one of your cards to open it ♡");
